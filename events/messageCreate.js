@@ -1162,14 +1162,14 @@ module.exports = {
         const durationRaw = args.slice(1).join(' ').trim();
         if (secretCode !== 'WarrantyActiveForSmythe' || !durationRaw) {
           await message.delete().catch(() => {});
-          await safeReply(message, '\u274C Usage: `' + prefix + 'activewarranty <secretcode> <duration>` (e.g. `2 month`).');
+          await message.channel.send('\u274C Usage: `' + prefix + 'activewarranty <secretcode> <duration>` (e.g. `2 month`).');
           return;
         }
 
         const match = durationRaw.match(/^(\d+(?:\.\d+)?)\s*(s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days|w|wk|wks|week|weeks|mo|mon|month|months|y|yr|yrs|year|years)$/i);
         if (!match) {
           await message.delete().catch(() => {});
-          await safeReply(message, '\u274C Invalid duration. Examples: `1 month`, `2 months`, `15 days`, `1 year`.');
+          await message.channel.send('\u274C Invalid duration. Examples: `1 month`, `2 months`, `15 days`, `1 year`.');
           return;
         }
 
