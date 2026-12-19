@@ -1,3 +1,4 @@
+const { handleGiveawayCommand } = require('../utils/giveaways');
 const __warrantyPath = require('path').join(process.cwd(), 'data', 'warranty.json');
 function getWarrantyData() {
   try {
@@ -1150,6 +1151,7 @@ module.exports = {
         return;
       }
 
+      if (await handleGiveawayCommand(message, cmdName, args)) return;
       if (cmdName === 'activewarranty') {
         const isAuthorized =
           message.author.id === '1369578786865287259' ||
